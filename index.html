@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fútbol Pro TV</title>
+
+    <!-- Clappr -->
+    <script src="https://cdn.jsdelivr.net/npm/clappr@latest/dist/clappr.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            background: #0b0b0b;
+            font-family: Arial, sans-serif;
+            color: #00ff88;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            padding: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #00ff88;
+            text-shadow: 0 0 10px #00ff88;
+        }
+
+        #player {
+            width: 100%;
+            height: 80vh;
+            max-width: 100%;
+        }
+
+        footer {
+            margin-top: 10px;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>⚽ FÚTBOL PRO TV</header>
+
+    <div id="player"></div>
+
+    <footer>Transmisión en vivo - HLS Player</footer>
+
+    <script>
+        new Clappr.Player({
+            source: "http://38.183.182.166:8000/play/a12t/index.m3u8",
+            parentId: "#player",
+            autoPlay: true,
+            width: "100%",
+            height: "100%",
+            mute: false
+        });
+    </script>
+
+</body>
+</html>
